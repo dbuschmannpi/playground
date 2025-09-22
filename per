@@ -1,0 +1,24 @@
+from datetime import datetime
+
+def calcola_velocità_media(partenza, arrivo, distanza_km):
+    # Converti le stringhe in oggetti datetime
+    formato = "%H:%M"  # oppure "%Y-%m-%d %H:%M" se vuoi includere la data
+    t_partenza = datetime.strptime(partenza, formato)
+    t_arrivo = datetime.strptime(arrivo, formato)
+
+    # Calcola la durata in ore
+    durata = (t_arrivo - t_partenza).total_seconds() / 3600
+
+    if durata <= 0:
+        return "Errore: il tempo di arrivo deve essere dopo quello di partenza."
+
+    # Calcola la velocità media
+    velocità_media = distanza_km / durata
+    return f"Velocità media: {velocità_media:.2f} km/h"
+
+# Esempio di utilizzo
+partenza = "08:30"
+arrivo = "10:00"
+distanza = 120  # in km
+
+print(calcola_velocità_media(partenza, arrivo, distanza))
